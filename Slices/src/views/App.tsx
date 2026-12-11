@@ -1,13 +1,15 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { useProjectController } from '../controllers/useProjectController';
 import { useSlideController } from '../controllers/useSlideController';
-import { IndexedDbProjectRepository } from '../infrastructure/IndexedDbProjectRepository';
+//import { IndexedDbProjectRepository } from '../infrastructure/IndexedDbProjectRepository';
+import { HttpMicroserviceRepository } from '../infrastructure/HttpMicroserviceRepository';
 import type { Slide } from '../models/Slide';
 import { EditorView } from './containers/EditorView';
 import { PresentationView } from './containers/PresentationView';
 
 function App() {
-  const repository = useMemo(() => new IndexedDbProjectRepository(), []);
+  //const repository = useMemo(() => new IndexedDbProjectRepository(), []);
+  const repository = useMemo(() => new HttpMicroserviceRepository(), []);
   const slideController = useMemo(() => useSlideController(repository), [repository]);
   const { projects, currentProject, setCurrentProject, isPresentation, setIsPresentation, createProject, deleteProject, loadProjects, error } = useProjectController(repository);
   const [selectedSlideId, setSelectedSlideId] = useState<string | null>(null);
